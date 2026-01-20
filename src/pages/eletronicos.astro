@@ -1,0 +1,214 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-iconify";
+
+import WhyChooseUs from "../components/WhyChooseUs.astro";
+import AboutUs from "../components/AboutUs.astro";
+
+import LayoutLandingPage from "../layouts/LayoutLandingPage.astro";
+import Background from "../assets/images/background-resina.png";
+
+import Image2 from "../assets/images/eletronicos/resina-epoxi-transparente-eletronico.webp";
+import Image3 from "../assets/images/eletronicos/resina-poliuretano-transparente-eletronico.webp";
+import Image4 from "../assets/images/eletronicos/silicone-encapsulamento-eletronico-1.webp";
+import Image5 from "../assets/images/eletronicos/hero-resina-epoxi-poliuretano-silicone-eletronico-2.webp";
+---
+
+<LayoutLandingPage
+    title="Resina Epóxi, Poliuretano e Silicone para Eletrônicos | Corel Resinas"
+    description="Garanta a máxima proteção e desempenho para seus dispositivos eletrônicos com as resinas (epóxi e poliuretano) e silicones da Corel Resinas."
+    canonical="https://industria.corelresinas.com.br/eletronicos"
+    keywords="resina epóxi, epoxy, poliuretano, silicone para encapsulamento, silicone para eletrônicos, CRSE 810, encapsulamento de placas, proteção térmica, isolamento elétrico, silicone para LEDs, silicone para automotivos"
+>
+    <section class="relative bg-primary-600 overflow-hidden">
+        <!-- Imagem de fundo -->
+        <Image
+            src={Background}
+            alt="Corel Comércio de Resinas"
+            class="absolute inset-0 w-full h-full object-cover opacity-35 z-0"
+        />
+
+        <!-- Conteúdo da seção -->
+           <div class="flex flex-col-reverse md:flex-row items-start relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:pt-18 lg:pb-6 gap-12">
+
+            <!-- Conteúdo da esquerda -->
+            <div class="w-full md:w-1/2 pt-4 order-2 md:order-1">
+                <h1
+                    class="mb-4 text-4xl font-medium tracking-tight md:text-5xl xl:text-6xl text-zinc-900 text-balance"
+                >
+                    Resina Epóxi, Poliuretano e Silicone para Eletrônicos
+                </h1>
+                <p
+                    class="text-xl text-balance leading-8 text-zinc-900 mb-6 lg:mb-8"
+                >
+                    Garanta a máxima proteção e desempenho para seus
+                    dispositivos eletrônicos com as resinas e silicones da Corel.
+                </p>
+                <a
+                    href="https://wa.me/5551997953012?text=Ol%C3%A1,%20tudo%20bem?%20Quero%20falar%20com%20um%20vendedor%20especializado%20sobre%20resinas%20para%20a%20ind%C3%BAstria."
+                    target="_blank"
+                    class="inline-flex items-center justify-center w-full md:w-auto px-8 py-3 mr-3 text-base font-medium bg-zinc-900 text-center text-white rounded-lg hover:bg-zinc-950 focus:ring-4 focus:ring-zinc-300 dark:focus:ring-zinc-900"
+                >
+                    <Icon
+                        name="tabler:brand-whatsapp"
+                        width="24"
+                        height="24"
+                        class="mr-2"
+                    />
+                    Fale com um vendedor
+                </a>
+            </div>
+
+            <!-- Conteúdo da direita (imagem) -->
+            <div class="w-full md:w-1/2 order-1 md:order-2">
+                <Image
+                    src={Image5}
+                    alt="Corel Comércio de Resinas"
+                    width="2000"
+                    height="1111"
+                    class="w-full h-auto"
+                />
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div
+            class="flex flex-col md:flex-row items-center relative max-w-7xl mx-auto px-4 py-12 lg:py-8 gap-12"
+        >
+            <div class="w-full">
+                <Image
+                    src={Image2}
+                    alt="Corel Comércio de Resinas"
+                    width="2000"
+                    height="1111"
+                    class="w-full h-auto"
+                />
+            </div>
+            <div class="w-full">
+                <h2
+                    class="mb-8 text-3xl md:text-6xl font-medium tracking-tight text-zinc-900"
+                >
+                    Resina Epóxi para Eletrônicos
+                </h2>
+
+                <p class="mb-6">
+                    A resina epóxi rígida para encapsulamento é indicada para
+                    proteger e isolar componentes eletrônicos, garantindo mais
+                    segurança e durabilidade. Após a cura, forma um revestimento
+                    sólido e altamente aderente, ajudando a proteger os
+                    circuitos contra umidade, poeira e danos externos. É uma
+                    solução eficiente para aumentar a vida útil dos dispositivos
+                    eletrônicos, proporcionando acabamento uniforme e proteção
+                    confiável.
+                </p>
+
+                <a
+                    href="https://wa.me/5551997953012?text=Ol%C3%A1,%20tudo%20bem?%20Quero%20falar%20com%20um%20vendedor%20especializado%20sobre%20resinas%20para%20a%20ind%C3%BAstria."
+                    target="_blank"
+                    class="inline-flex items-center justify-center w-full md:w-auto px-8 py-3 mr-3 text-base font-medium bg-zinc-900 text-center text-white rounded-lg hover:bg-zinc-950 focus:ring-4 focus:ring-zinc-300 dark:focus:ring-zinc-900"
+                >
+                    <Icon
+                        name="tabler:brand-whatsapp"
+                        width="24"
+                        height="24"
+                        class="mr-2"
+                    />
+                    Solicite um orçamento
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div
+            class="flex flex-col md:flex-row-reverse items-center relative max-w-7xl mx-auto px-4 py-12 lg:py-18 gap-12"
+        >
+            <div class="w-full">
+                <Image
+                    src={Image3}
+                    alt="Corel Comércio de Resinas"
+                    width="2000"
+                    height="1111"
+                    class="w-full h-auto"
+                />
+            </div>
+            <div class="w-full">
+                <h2
+                    class="mb-8 text-3xl md:text-6xl font-medium tracking-tight text-zinc-900"
+                >
+                    Resina Poliuretano para Eletrônicos
+                </h2>
+
+                <p class="mb-6">
+                    A resina de poliuretano (PU) flexível é transparente e, após a cura, apresenta excelente resistência ao amarelamento e às intempéries, evitando a formação de trincas e fissuras. É especialmente indicada para a proteção de componentes eletrônicos, além de garantir durabilidade ao revestimento.
+                </p>
+
+                <a
+                    href="https://wa.me/5551997953012?text=Ol%C3%A1,%20tudo%20bem?%20Quero%20falar%20com%20um%20vendedor%20especializado%20sobre%20resinas%20para%20a%20ind%C3%BAstria."
+                    target="_blank"
+                    class="inline-flex items-center justify-center w-full md:w-auto px-8 py-3 mr-3 text-base font-medium bg-zinc-900 text-center text-white rounded-lg hover:bg-zinc-950 focus:ring-4 focus:ring-zinc-300 dark:focus:ring-zinc-900"
+                >
+                    <Icon
+                        name="tabler:brand-whatsapp"
+                        width="24"
+                        height="24"
+                        class="mr-2"
+                    />
+                    Solicite um orçamento
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div
+            class="flex flex-col md:flex-row items-center relative max-w-7xl mx-auto px-4 py-12 lg:py-28 gap-12"
+        >
+            <div class="w-full">
+                <Image
+                    src={Image4}
+                    alt="Corel Comércio de Resinas"
+                    width="2000"
+                    height="1111"
+                    class="w-full h-auto"
+                />
+            </div>
+            <div class="w-full">
+                <h2
+                    class="mb-8 text-3xl md:text-6xl font-medium leading-snoose tracking-tight text-zinc-900"
+                >
+                    Silicone para Encapsulamento Eletrônico
+                </h2>
+
+                <p class="mb-6">
+                    Silicone de alta qualidade, especialmente formulado para
+                    encapsulamento e proteção de placas, circuitos e componentes
+                    eletrônicos. Com excelente resistência ao calor, à umidade e
+                    a vibrações, o silicone da Corel Resinas é a solução ideal
+                    para quem busca segurança, estabilidade e desempenho em
+                    projetos eletrônicos.
+                </p>
+
+                <a
+                    href="https://wa.me/5551997953012?text=Ol%C3%A1,%20tudo%20bem?%20Quero%20falar%20com%20um%20vendedor%20especializado%20sobre%20resinas%20para%20a%20ind%C3%BAstria."
+                    target="_blank"
+                    class="inline-flex items-center justify-center w-full md:w-auto px-8 py-3 mr-3 text-base font-medium bg-zinc-900 text-center text-white rounded-lg hover:bg-zinc-950 focus:ring-4 focus:ring-zinc-300 dark:focus:ring-zinc-900"
+                >
+                    <Icon
+                        name="tabler:brand-whatsapp"
+                        width="24"
+                        height="24"
+                        class="mr-2"
+                    />
+                    Solicite um orçamento
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <WhyChooseUs />
+
+    <AboutUs />
+
+</LayoutLandingPage>

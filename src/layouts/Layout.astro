@@ -1,0 +1,93 @@
+---
+import { Icon } from 'astro-iconify'
+import Seo from '../components/Seo.astro';
+
+import '@fontsource/inter';	
+import '../assets/css/styles.css';
+
+import PrivacyModal from '../components/PrivacyModal.astro';
+import Footer from '../components/Footer.astro';
+import TagGoogleBody from '../components/TagGoogleBody.astro';
+import Navbar from '../components/Navbar.astro';
+
+interface Props {
+	title?: string;
+	description?: string;
+	canonical?: string;
+	ogImage?: string;
+	keywords?: string;
+	structuredData?: object;
+}
+
+const { 
+	title,
+	description,
+	canonical,
+	ogImage,
+	keywords,
+	structuredData
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		
+		<!-- Componente SEO (substitui title e description manuais) -->
+		<Seo 
+			title={title}
+			description={description}
+			canonical={canonical}
+			ogImage={ogImage}
+			keywords={keywords}
+			structuredData={structuredData}
+		/>
+
+		<link rel="sitemap" href="/sitemap-index.xml" />
+
+		<script>
+			(function(w,d,s,l,i){
+				w[l]=w[l]||[];
+				w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+
+				var f = d.getElementsByTagName(s)[0],
+					j = d.createElement(s) as HTMLScriptElement;
+
+				var dl = l != 'dataLayer' ? '&l=' + l : '';
+
+				j.async = true;
+				j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+
+				f.parentNode.insertBefore(j, f);
+			})(window, document, 'script', 'dataLayer', 'GTM-KM62P53B');
+		</script>
+
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GWRWMYYPM" is:inline></script>
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+
+			gtag('config', 'G-7GWRWMYYPM');
+		</script>
+
+	</head>
+	<body class="relative">
+		<Navbar />
+
+		<slot />
+
+		<Footer />
+
+		<a href="https://wa.me/5551997953012?text=Ol%C3%A1,%20tudo%20bem?%20Quero%20falar%20com%20um%20vendedor%20especializado%20sobre%20resinas%20para%20a%20ind%C3%BAstria." target="_blank" class="fixed bottom-4 right-4 lg:bottom-8 lg:right-8 bg-[#4dc247] rounded-full text-white hover:bg-[#4dc247] hover:shadow-lg transition duration-300 ease-in-out h-14 w-14 py-3.5 px-3.5">
+			<Icon name="tabler:brand-whatsapp" width="28" height="28" class="mr-2" />    
+		</a>
+
+		<TagGoogleBody />
+		
+		<PrivacyModal />
+	</body>
+</html>

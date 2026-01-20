@@ -1,0 +1,152 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from 'astro-iconify'
+
+import WhyChooseUs from '../../components/WhyChooseUs.astro';
+import AboutUs from '../../components/AboutUs.astro';
+
+import LayoutLandingPage from '../../layouts/LayoutLandingPage.astro';
+import Background from '../../assets/images/background-resina.png';
+
+const imgHero =  '/assets/images/resina-poluretano-crpu-200-hero.webp';
+
+import Image2 from '../../assets/images/crpu-2000/resina-poluretano-crpu-200-1.webp';
+import Image3 from '../../assets/images/crpu-2000/resina-poluretano-crpu-200-2.webp';
+import Image4 from '../../assets/images/crpu-2000/resina-poluretano-crpu-200-3.webp';
+
+const technicalCharacteristics = [
+  { name: 'Dureza', value: '90 Shore A Flexível' },
+  { name: 'Cor', value: 'Transparente' },
+  { name: 'Consistência', value: 'Líquida' },
+  { name: 'Resistência ao rasgo', value: '22 kV/mm' },
+  { name: 'Resistência ao amarelamento', value: '5 anos ou mais *' },
+  { name: 'Densidade', value: '1,0800 g/cm³' },
+  { name: 'Tempo de gel (a 25°C)', value: '20,8 minutos' },
+  { name: 'Tempo de gel (a 50°C)', value: '13,5 minutos' },
+  { name: 'Tempo de cura (25°C)', value: '24 horas' },
+  { name: 'Tempo de cura (a 60°C)', value: 'de 4 a 5 horas' },
+  { name: 'Proporção de mistura', value: '100:100 partes por peso' }
+];
+
+const productBenefits = [
+  { title: 'Proteção UV', description: 'Oferece proteção contra raios UV, prevenindo o amarelamento' },
+  { title: 'Rápida secagem', description: 'A resina ficará curada ao toque em até 2 horas com auxílio de equipamentos térmicos' },
+  { title: 'Fácil proporção de uso', description: 'A mesma quantidade de ambos os componentes para um fácil manuseio' },
+  { title: 'Baixo odor', description: 'Produto isento de solventes' },
+  { title: 'Fácil aplicação', description: 'Consistência ideal para aplicações manuais ou automatizadas' }
+];
+
+
+const applicationList = [
+  'Adesivos',
+  'Emblemas',
+  'Etiquetas',
+  'Etiquetas para carros, barcos, tratores, etc.',
+  'Etiquetas expostas a ambientes externos',
+];
+---
+
+<LayoutLandingPage 
+	title="Resina Poliuretano CRPU 2000-S Flexível | Corel Resinas"
+	description="O Kit CRPU 2000-S Flexível é ideal para acabamentos duráveis, brilhantes e flexíveis em adesivos, etiquetas e emblemas. Alta resistência UV, ideal para confecção de etiquetas e adesivos que serão utilizados em ambientes externos, como carros, barcos e mais."
+	canonical="https://industria.corelresinas.com.br/adesivos/resina-poliuretano"
+	keywords="resina poliuretano, CRPU 2000-S, resina flexível, adesivos, etiquetas, emblemas, proteção UV, resina para adesivo, resina para etiqueta"
+>
+   <section class="relative  bg-primary-600 overflow-hidden">
+      <!-- Imagem de fundo -->
+      <Image src={Background} loading="eager" alt="Corel Comércio de Resinas" class="absolute inset-0 w-full h-full object-cover opacity-35 z-0" />
+      
+      <!-- Conteúdo da seção -->
+      <div class="flex flex-col md:flex-row relative items-center max-w-7xl mx-auto px-4 pb-12 lg:pb-20 gap-2 ">
+         <!-- Conteúdo da esquerda -->
+         <div class="w-full md:w-2/5 pt-4 order-2 md:order-1">
+            <p class="mb-2 text-xl leading-7 uppercase font-bold text-zinc-900">CRPU 2000-S Flexível </p>
+            <h1 class="mb-4 text-4xl font-medium tracking-tight md:text-5xl xl:text-6xl text-zinc-900 text-balance">Resina Poliuretano para Adesivos e Etiquetas</h1>
+            <p class="text-xl text-balance leading-8 text-zinc-900 mb-6 lg:mb-8">
+               O CRPU 2000-S garante flexibilidade, brilho e proteção UV em cada aplicação. 
+            </p>
+            <a href="https://wa.me/5551997953012?text=Ol%C3%A1,%20tudo%20bem?%20Quero%20falar%20com%20um%20vendedor%20especializado%20sobre%20resinas%20para%20a%20ind%C3%BAstria." target="_blank" class="inline-flex items-center justify-center w-full md:w-auto px-8 py-3 mr-3 text-base font-medium bg-zinc-900 text-center text-white rounded-lg hover:bg-zinc-950 focus:ring-4 focus:ring-zinc-300 dark:focus:ring-zinc-900">
+               <Icon name="tabler:brand-whatsapp" width="24" height="24" class="mr-2" />    
+               Solicite um orçamento
+            </a>
+         </div>
+
+         <!-- Conteúdo da direita (imagem) -->
+         <div class="w-full md:w-3/5 order-1 md:order-2">
+            <img src={imgHero} loading="eager" alt="Corel Comércio de Resinas" width="2000" height="1111" class="w-full h-auto" />
+         </div>
+      </div>
+   </section>
+  
+   <section class="bg-gradient-to-b from-zinc-100 to-white relative overflow-hidden">
+       <div class=" flex flex-col md:flex-row items-center relative max-w-7xl mx-auto px-4 py-12 lg:pt-28 lg:pb-20 gap-12">
+         <div class="w-full">
+               <Image src={Image2} alt="Corel Comércio de Resinas"  width="2000" height="1111" class="w-full h-auto" />
+         </div>
+         <div class="w-full">
+            <p class="text-3xl mb-6">O Kit CRPU 2000-S Flexível é a escolha ideal para quem busca um acabamento flexível, brilhante e durável em adesivos, etiquetas e emblemas.
+            <p class="text-xl leading-relaxed">Essa resina de poliuretano bicomponente, após a mistura e aplicação, forma uma camada transparente com alta resistência aos raios UV, garantindo proteção e beleza por muito mais tempo.</p>
+         </div>
+      </div>
+   </section>
+
+   <section>
+       <div class="flex flex-col md:flex-row items-center relative max-w-6xl mx-auto px-4 pb-12 lg:pb-20 gap-12">
+         <div class="w-full">
+            <p class="mb-2 text-xl leading-7 text-primary-600 uppercase font-bold">CRPU 2000-S Flexível</p>
+            <h2 class="mb-8 text-3xl md:text-4xl font-medium tracking-tight text-zinc-900">Aplicações recomendadas</h2>
+            
+            <ul class="space-y-4">
+                  {applicationList.map((item) => (
+                     <li class="flex flex-row items-start md:items-center text-md lg:text-lg">
+                        <Icon name="tabler:circle-check" class="w-5 h-5 me-2 text-primary-600 flex-shrink-0" />
+                        {item}
+                     </li>
+                  ))}
+               </ul>
+         </div>
+         <div class="w-full">
+            <Image src={Image3} alt="Corel Comércio de Resinas"  width="2000" height="1111" class="w-full h-auto" />
+         </div>
+      </div>
+   </section>
+
+   <section>
+      <div class="max-w-3xl mx-auto px-4 pb-12 lg:pb-28">
+         <p class="mb-2 text-xl leading-7 text-primary-600 uppercase font-bold">CRPU 2000-S Flexível</p>
+         <h2 class="mb-8 text-3xl md:text-4xl font-medium tracking-tight text-zinc-900">Características técnicas</h2>
+         
+         <div class="w-full space-y-4 text-md lg:text-lg mb-4">
+            {technicalCharacteristics.map((characteristic) => (
+               <div class="grid grid-cols-1 md:grid-cols-2 bg-zinc-100 py-3 rounded-md px-6">
+                  <div>{characteristic.name}</div>
+                  <div class="font-medium">{characteristic.value}</div>
+               </div>
+            ))}
+         </div>
+         <p class="text-sm px-6">* Se feito com proporções corretas de 100:100 partes por peso e exposição após cura total do material de 7 dias a 25°C ou 4 horas a 60°C.</p>
+      </div>      
+   </section>
+
+   <section class="bg-gradient-to-t from-zinc-100 to-white relative  overflow-hidden">
+      <div class="flex flex-col md:flex-row items-center relative max-w-7xl mx-auto px-4 lg:pt-16 gap-20">
+            <div class="w-full">
+               <Image src={Image4} alt="Corel Comércio de Resinas"  width="2000" height="1111" class="w-full h-auto" />
+            </div>
+            <div class="w-full">
+               <h2 class="mb-8 text-3xl md:text-4xl font-medium tracking-tight text-zinc-900">Principais benefícios da resina poliuretano CRPU 2000-S Flexível</h2>
+
+               {productBenefits.map((benefit) => (
+                  <div class="mb-6">
+                     <h3 class="text-lg lg:text-xl font-medium text-primary-600">{benefit.title}</h3>
+                     <p class="text-md lg:text-lg">{benefit.description}</p>
+                  </div>
+               ))}
+            </div>
+         </div>
+   </section>
+
+   <WhyChooseUs />
+
+   <AboutUs />
+</LayoutLandingPage>

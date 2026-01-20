@@ -1,0 +1,114 @@
+---
+import {Image} from 'astro:assets';
+import Logo from '../assets/images/logo-corel-comercio-de-resinas.svg'
+
+import { Icon } from 'astro-iconify'
+
+---
+
+<header id="header" class="sticky top-0 left-0 right-0 z-50 transition-transform duration-300 ease-in-out transform bg-white shadow-md">
+    <nav class="px-4 lg:px-6 py-4 relative z-10">
+        <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
+            <!-- Logo -->
+            <a href="/" class="flex items-center">
+                <Image src={Logo} class="mr-3 h-12 sm:h-10 w-auto" alt="Logotipo de Corel Comércio de Resinas"/>
+            </a>            
+
+            <!-- Menu para dispositivos grandes -->
+            <div class="flex items-center lg:order-2">
+                <a href="https://wa.me/5551997953012?text=Ol%C3%A1,%20tudo%20bem?%20Quero%20falar%20com%20um%20vendedor%20especializado%20sobre%20resinas%20para%20a%20ind%C3%BAstria." target="_blank" class="hidden lg:inline-flex items-center justify-center px-8 py-3 mr-3 text-base font-medium bg-zinc-950 text-center text-white rounded-lg hover:bg-zinc-900 focus:ring-4 focus:ring-zinc-300 dark:focus:ring-zinc-900">
+                    <Icon name="tabler:brand-whatsapp" width="24" height="24" class="mr-2" />    
+                    Fale com um vendedor
+                </a>
+
+                <!-- Botão de hambúrguer para mobile -->
+                <button id="hamburger-button" class="lg:hidden inline-flex items-center p-2 ml-1 text-sm text-zinc-950 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200">
+                    <span class="sr-only">Open main menu</span>
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path></svg>
+                </button>
+            </div>
+
+            <!-- Menu Mobile com transição -->
+            <div id="mobile-menu" class="hidden absolute top-0 translate-x-full w-full bg-white text-black h-screen transform translate-x-full transition-transform duration-300 ease-in-out z-9999999">
+                <!-- Botão de Fechar Menu -->
+                <button id="close-menu" class="absolute top-4 right-4 text-2xl text-zinc-950">
+                    &times;
+                </button>
+                <ul class="flex flex-col items-center py-10 font-medium space-y-8">
+                    <li><a href="#segmentos" class="block text-xl">Segmentos</a></li>
+                    <li><a href="#diferenciais" class="block text-xl">Diferenciais</a></li>
+                    <li><a href="#sobre" class="block text-xl">Sobre a Corel</a></li>
+                    <li><a href="#contato" class="block text-xl">Fale Conosco</a></li>
+                </ul>
+            </div>
+
+            <!-- Menu Desktop -->
+            <div class="hidden lg:flex lg:order-1" id="desktop-menu">
+                <ul class="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
+                    <li><a href="#segmentos" class="block py-2 pr-4 pl-3 text-zinc-950 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-zinc-950 lg:p-0">Segmentos</a></li>
+                    <li><a href="#diferenciais" class="block py-2 pr-4 pl-3 text-zinc-950 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-zinc-950 lg:p-0">Diferenciais</a></li>
+                    <li><a href="#sobre" class="block py-2 pr-4 pl-3 text-zinc-950 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-zinc-950 lg:p-0">Sobre a Corel</a></li>
+                    <li><a href="#contato" class="block py-2 pr-4 pl-3 text-zinc-950 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-zinc-950 lg:p-0">Fale Conosco</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+<script>
+    const header = document.getElementById('header');
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+
+    function updateHeader() {
+        const currentScrollY = window.scrollY;
+        
+        // Verifica se o usuário está rolando para cima ou para baixo
+        if (currentScrollY <= 0) {
+            header.classList.remove('translate-y-[-120%]');
+            header.classList.add('translate-y-0');
+        } else if (currentScrollY > lastScrollY && currentScrollY > 50) {
+            // Rola para baixo, esconde o cabeçalho
+            header.classList.add('translate-y-[-120%]');
+        } else if (currentScrollY < lastScrollY) {
+            // Rola para cima, mostra o cabeçalho
+            header.classList.remove('translate-y-[-120%]');
+            header.classList.add('translate-y-0');
+        }
+        
+        lastScrollY = currentScrollY;
+        ticking = false;
+    }
+
+    function requestTick() {
+        if (!ticking) {
+            requestAnimationFrame(updateHeader);
+            ticking = true;
+        }
+    }
+
+    window.addEventListener('scroll', requestTick);
+
+
+    const hamburgerButton = document.getElementById('hamburger-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const closeMenuButton = document.getElementById('close-menu');
+    
+    // Abrir o menu mobile
+    hamburgerButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('translate-x-full');
+        mobileMenu.classList.toggle('translate-x-0');
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('flex');
+    });
+
+    // Fechar o menu mobile
+    closeMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.add('translate-x-full');
+        mobileMenu.classList.remove('translate-x-0');
+    });
+
+</script>
+
+

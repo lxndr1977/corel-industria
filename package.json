@@ -1,0 +1,29 @@
+{
+  "name": "industria",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/sitemap": "^3.2.1",
+    "@astrojs/tailwind": "^5.1.2",
+    "@fontsource/bebas-neue": "^5.0.20",
+    "@fontsource/inter": "^5.0.20",
+    "@iconify-json/tabler": "^1.2.5",
+    "astro": "^5.12.8",
+    "astro-iconify": "^1.2.0",
+    "astro-seo": "^0.8.4",
+    "tailwindcss": "^3.4.9",
+    "trig-js": "^4.2.0",
+    "typescript": "^5.5.4"
+  },
+  "devDependencies": {
+    "astro-icon": "^1.1.1"
+  }
+}

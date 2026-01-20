@@ -1,0 +1,158 @@
+---
+import { SEO } from "astro-seo";
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  keywords?: string;
+  structuredData?: object;
+}
+
+// 1. Remova a prop `structuredData` da desestruturação
+// A prop `structuredData` ainda existe na interface, mas agora será usada para SOBRESCREVER o valor padrão, se necessário.
+const { 
+  title = "Corel Comércio de Resinas | Resinas, Pigmentos e Acessórios Industriais",
+  description = "Especialista em comercialização de resinas epóxi, poliuretano (PU), silicone para encapsulamento eletrônico, pigmentos e acessórios para diversos segmentos industriais. Localizada em Porto Alegre/RS.",
+  canonical = "https://industria.corelresinas.com.br",
+  ogImage = "https://industria.corelresinas.com.br/og-image.jpg",
+  keywords = "resinas, resina epóxi, resina poliuretano, silicone, pigmento, silicone encapsulamento eletrônicos, resina pu, pu, materiais industriais, produtos químicos industriais, Porto Alegre, Rio Grande do Sul",
+} = Astro.props;
+
+// 2. Crie um objeto padrão para os dados estruturados
+// Se a prop for passada, o valor será sobrescrito automaticamente.
+const defaultStructuredData = {
+  "@context": "https://schema.org",
+  "@type": ["Organization", "Store"],
+  "name": "Corel Comércio de Resinas",
+  "alternateName": "Corel Resinas",
+  "url": "https://industria.corelresinas.com.br",
+  "logo": "https://industria.corelresinas.com.br/logo-corel-comercio-de-resinas.svg",
+  "description": "Empresa especializada na comercialização de resinas epóxi, resina poliuretano (PU), silicone para encapsulamento de eletrônicos, pigmentos e acessórios para os mais variados segmentos industriais.",
+  "taxID": "13536562000104",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Beirute, 230",
+    "addressLocality": "Porto Alegre",
+    "addressRegion": "RS",
+    "postalCode": "90240-080",
+    "addressCountry": "BR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "-30.0346",
+    "longitude": "-51.2177"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Brasil"
+  },
+  "industry": "Comércio de Produtos Químicos Industriais",
+  "naics": "325998",
+  "knowsAbout": [
+    "Resinas Epóxi",
+    "Resina Poliuretano",
+    "Silicone Industrial",
+    "Pigmentos Industriais",
+    "Encapsulamento Eletrônico",
+    "Materiais Industriais"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Produtos Industriais",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Resinas Epóxi",
+          "category": "Materiais Industriais"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Resina Poliuretano (PU)",
+          "category": "Materiais Industriais"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Silicone para Encapsulamento Eletrônico",
+          "category": "Materiais Industriais"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Pigmentos Industriais",
+          "category": "Materiais Industriais"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Acessórios Industriais",
+          "category": "Materiais Industriais"
+        }
+      }
+    ]
+  }
+};
+
+const seoConfig = {
+  title,
+  description,
+  canonical, 
+  openGraph: {
+    basic: {
+      title,
+      type: "website",
+      image: ogImage,
+      url: canonical
+    },
+    optional: {
+      description,
+      locale: "pt_BR",
+      siteName: "Corel Comércio de Resinas"
+    }
+  },
+  // 3. Adicione um novo campo 'structuredData' com o objeto padrão
+  // O operador `...` permite que os valores da prop sobrescrevam o padrão
+  structuredData: {
+    ...defaultStructuredData,
+    ...Astro.props.structuredData
+  },
+  extend: {
+    link: [
+      { rel: "icon", href: "/favicon.ico" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
+      { rel: "icon", type:"image/png", sizes:"16x16", href:"/favicon-16x16.png" },
+    ],
+    meta: [
+      { name: "keywords", content: keywords },
+      { name: "author", content: "Corel Comércio de Resinas" },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { name: "theme-color", content: "#1e40af" },
+      { name: "geo.region", content: "BR-RS" },
+      { name: "geo.country", content: "Brasil" },
+      { name: "geo.placename", content: "Porto Alegre" },
+      { property: "og:type", content: "website" },
+      { property: "og:locale", content: "pt_BR" },
+      { name: "business.contact_data.street_address", content: "Rua Beirute, 230" },
+      { name: "business.contact_data.locality", content: "Porto Alegre" },
+      { name: "business.contact_data.region", content: "RS" },
+      { name: "business.contact_data.postal_code", content: "90240-080" }
+    ]
+  }
+};
+---
+
+<SEO {...seoConfig} />

@@ -1,0 +1,36 @@
+---
+import { Icon } from 'astro-iconify'
+
+import { Image } from "astro:assets";
+
+import Image1 from '../assets/images/fachada-corel-resinas.png';
+
+import Background from '../assets/images/background-resina.png';
+
+const subtitle = 'Quem Somos';
+
+const title = 'Sobre a Corel Resinas';
+
+const description = 'A Corel Comércio de Resinas é uma empresa gaúcha com sede em Porto Alegre, Rio Grande do Sul. Atuando no mercado desde 2011, somos referência na comercialização resinas epóxi, poliéster, poliuretano, tecidos, aditivos, cargas, acessórios e pigmentos para empresas de diversos portes.';
+
+const buttonText = 'Entre em contato';
+---
+<section id="sobre" class="bg-primary-600 py-24 sm:py-32 relative">
+    <Image src={Background} alt="mockup" class="object-cover h-full w-full absolute z-[1] cover opacity-35 bottom-0 right-0"  />
+    <div class="grid max-w-screen-xl px-4 mx-auto lg:gap-8 xl:gap-20 lg:grid-cols-12 relative z-10">
+        <div class="flex lg:mt-0 lg:col-span-5">
+            <Image src={Image1} alt="mockup" class="h-xl w-auto"  />
+        </div> 
+        <div class="mr-auto place-self-center lg:col-span-6">
+            <p class="mb-2 text-base leading-7 uppercase tracking-widest font-medium">{subtitle}</p>
+            <h1 class="mb-4 text-4xl font-medium tracking-tight md:text-5xl xl:text-6xl text-zinc-950">{title}</h1>
+            <p class="text-lg leading-8 text-zinc-950 mb-6 lg:mb-8">
+                {description}
+            </p>
+            <a href="https://wa.me/5551997953012?text=Ol%C3%A1,%20tudo%20bem?%20Quero%20falar%20com%20um%20vendedor%20especializado%20sobre%20resinas%20para%20a%20ind%C3%BAstria." target="_blank" class="inline-flex items-center justify-center px-8 py-3 mr-3 text-base font-medium bg-zinc-950 text-center text-white rounded-lg  hover:bg-zinc-900 focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-900">
+                <Icon name="tabler:brand-whatsapp" width="24" height="24" class="mr-2" />    
+                {buttonText}
+            </a>
+        </div>
+    </div>
+</section>

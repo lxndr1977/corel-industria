@@ -1,0 +1,55 @@
+---
+import { Icon } from 'astro-iconify'
+
+const subtitle = 'Excelência e qualidade';
+
+const title = 'Por que escolher a Corel Resinas?';
+
+const description = 'Há mais de 10 anos no mercado, a Corel Resinas se tornou referência na comercialização de resinas epóxi e pigmentos para empresas de diversos portes.';
+
+const differentials = [
+    {
+        title: 'Qualidade Superior',
+        icon: 'tabler:circle-check',
+        description: 'Resinas de altíssima qualidade, garantindo resultados excepcionais em todas as aplicações.',
+    },
+    {
+        title: 'Atendimento Especializado',
+        icon: 'tabler:phone-call',
+        description: 'Equipe técnica especializada para oferecer as melhores resinas e soluções para o seu projeto.',
+    },
+    {
+        title: 'Alta Eficiência',
+        icon: 'tabler:bucket-droplet',
+        description: 'Resinas epóxi formuladas para garantir o melhor desempenho e eficiência conforme as exigências de cada segmento.',
+    },
+  ]
+---
+<div id="diferenciais" class="bg-zinc-100 py-24 sm:py-32 relative">
+
+    <div class="mx-auto max-w-7xl px-6 lg:px-8 relative z-10">
+      <div class="mx-auto max-w-2xl lg:text-center">
+        <p class="text-base leading-7 text-primary-600  uppercase tracking-widest font-medium">{subtitle}</p>
+        <h2 class="max-w-2xl mt-2 mb-4 text-3xl lg:text-4xl font-medium tracking-tight leading-none">{title}</h2>
+        <p class="mt-6 text-lg leading-8 text-gray-600">
+            {description}
+        </p>
+      </div>
+      <div class="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-max">
+        <dl class="grid max-w-xl grid-cols-1 gap-x-8 gap-y-10 lg:max-w-none lg:grid-cols-3 lg:gap-y-16">
+          {differentials.map(({ title, icon, description }) => (
+            <div class="relative pl-16">
+              <dt class="text-base font-semibold leading-7 text-gray-900">
+                <div class="absolute left-0 top-0 flex h-12 w-12 items-center justify-center rounded-lg bg-primary-600">
+                   <Icon name={icon} width="24" height="24" />
+                </div>
+                {title}            
+              </dt>
+              <dd class="mt-2 text-base leading-7 text-gray-600">{description}</dd>
+            </div>
+          ))} 
+        </dl>
+      </div>
+    </div>
+  </div>
+  

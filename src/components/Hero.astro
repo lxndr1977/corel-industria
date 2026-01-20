@@ -1,0 +1,38 @@
+---
+import { Icon } from 'astro-iconify'
+
+import { Image } from "astro:assets";
+
+import Image1 from '../assets/images/banner-industria-corel.png';
+
+import Background from '../assets/images/background-resina.png';
+
+const subtitle = 'Produtos para a Indústria';
+
+const title = 'Resinas Epóxi, Poliéster, Poliuretano e outros produtos para a Indústria';
+
+const description = 'A Corel Resinas fornece uma ampla gama de produtos para atender às necessidades da sua produção. Oferecemos resinas epóxi, poliéster, poliuretano, tecidos de vidro, aditivos, cargas, acessórios e pigmentos, todos com a melhor relação custo-benefício do mercado. Entre em contato conosco hoje e descubra como nossos produtos podem elevar ainda mais a qualidade da sua produção.';
+
+const buttonText = 'Entre em contato';
+---
+
+<section class="bg-primary-600 relative overflow-hidden ">
+    <Image src={Background} alt="Corel Comércio de Resinas" class="object-cover h-auto w-full absolute z-[1] cover opacity-35 bottom-0 right-0"  />
+    
+    <div class="flex flex-col md:flex-row relative z-10 max-w-7xl mx-auto px-4 py-12 lg:py-28 gap-12">
+        <div class="w-full">
+            <p class="mb-2 text-base leading-7 text-zinc-950 uppercase tracking-widest font-medium">{subtitle}</p>
+            <h1 class="mb-4 text-4xl font-medium tracking-tight md:text-5xl xl:text-4xl text-zinc-950">{title}</h1>
+            <p class="text-lg leading-8 text-zinc-950 mb-6 lg:mb-8">
+                {description}
+            </p>
+            <a href="https://wa.me/5551997953012?text=Ol%C3%A1,%20tudo%20bem?%20Quero%20falar%20com%20um%20vendedor%20especializado%20sobre%20resinas%20para%20a%20ind%C3%BAstria." target="_blank" class="inline-flex items-center justify-center w-full md:w-auto px-8 py-3 mr-3 text-base font-medium bg-zinc-950 text-center text-white rounded-lg bg-primary-700 hover:bg-zinc-900 focus:ring-4 focus:ring-zinc-300 dark:focus:ring-zinc-900">
+                <Icon name="tabler:brand-whatsapp" width="24" height="24" class="mr-2" />    
+                {buttonText}
+            </a>
+        </div>
+        <div class="w-full">
+            <Image src={Image1} alt="Corel Comércio de Resinas"  width="2000" height="1111" class="w-full h-auto" />
+        </div>                
+    </div>
+</section>
