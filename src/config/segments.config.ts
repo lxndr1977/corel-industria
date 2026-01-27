@@ -43,7 +43,7 @@ export const segmentsConfig: SegmentsConfig = {
   title: 'Principais Segmentos Atendidos',
   description: 'Oferecemos produtos que atendem a diferentes segmentos da indústria, garantindo qualidade e eficácia para cada tipo de aplicação.',
   buttonText: 'Fale com vendedor',
-  whatsappUrl: 'https://wa.me/5551997953012?text=Ol%C3%A1,%20tudo%20bem?%20Quero%20falar%20com%20um%20vendedor%20especializado%20sobre%20resinas%20para%20a%20ind%C3%BAstria.',
+  whatsappUrl: 'https://wa.me/5551996405423?text=Ol%C3%A1,%20tudo%20bem?%20Quero%20falar%20com%20um%20vendedor%20especializado%20sobre%20resinas%20para%20a%20ind%C3%BAstria.',
   segments: [
     {
       id: 1,
